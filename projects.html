@@ -686,7 +686,8 @@ const papers = [
         title: "A Novel Quantum Augmented Framework to Improve Microgrid Cybersecurity",
         authors: "Nitin Jha, <a href='https://scholar.google.com/citations?user=FsLE7UYAAAAJ&hl=en' target='_blank'>Prateek Paudel</a>, <a href='https://sites.google.com/site/abhishekparakh/' target='_blank'>Abhishek Parakh</a>, Mahadevan Subramaniam",
         abstract: "This paper proposes a quantum-enhanced networking framework to protect microgrids powered by small modular nuclear reactors, integrating secure quantum networking, quantum anonymous notification, and quantum random number generation. It simulates a sophisticated classical attack involving traffic analysis and spoofing to expose vulnerabilities, then evaluates how the quantum-augmented methods mitigate them, analyzing trade-offs between privacy, operational availability, and mitigation cost.",
-        doi: "10.1117/12.3095119"
+        doi: "10.1117/12.3095119",
+        website: "https://ninjha252.github.io/quam-simulator/"
     },
     {
         venue: "Proc. SPIE 14021, Quantum Information Science, Sensing, and Computation XVIII, 140210B · 2026",
@@ -746,7 +747,8 @@ function openModal(idx) {
         ? `DOI: <a href="https://doi.org/${p.doi}" target="_blank">${p.doi}</a>`
         : (p.arxiv ? `arXiv: <a href="https://arxiv.org/abs/${p.arxiv}" target="_blank">${p.arxiv}</a>` : '');
     const slidesLine = p.slides ? `<a href="${p.slides}" target="_blank">📑 View Slides</a>` : '';
-    doiEl.innerHTML = [linkLine, slidesLine].filter(Boolean).join('<br>');
+    const websiteLine = p.website ? `<a href="${p.website}" target="_blank">🖥️ QuAM Simulator Docs</a>` : '';
+    doiEl.innerHTML = [linkLine, slidesLine, websiteLine].filter(Boolean).join('<br>');
     document.getElementById('modal').classList.add('open');
     document.body.style.overflow = 'hidden';
 }
